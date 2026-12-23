@@ -12,3 +12,5 @@ commands,issue.md,1.0.0,Procedure: create a Linear issue,"agents,rules",commands
 commands,triage.md,1.0.0,Procedure: triage Linear issues,"agents,rules",commands/triage.md,https://raw.githubusercontent.com/billlzzz18/.github/main/commands/triage.md,2026-12-23
 commands,wrap.md,1.0.0,Procedure: finish work so another agent can continue,"agents,rules",commands/wrap.md,https://raw.githubusercontent.com/billlzzz18/.github/main/commands/wrap.md,2026-12-23
 commands,slot.md,1.0.0,Procedure: frontend first with a backend contract,"agents,rules",commands/slot.md,https://raw.githubusercontent.com/billlzzz18/.github/main/commands/slot.md,2026-12-23
+commands,ui.md,1.0.0,Procedure: build a screen until the owner accepts it from screenshots,"agents,ui",commands/ui.md,https://raw.githubusercontent.com/billlzzz18/.github/main/commands/ui.md,2026-12-23
+scripts,ui-check.js,1.0.0,Screenshot an app with mock data and report square buttons,"ui,playwright",scripts/ui-check.js,https://raw.githubusercontent.com/billlzzz18/.github/main/scripts/ui-check.js,2026-12-23
