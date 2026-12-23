@@ -27,7 +27,47 @@ jobs:
       - store_artifacts:
           path: /tmp/bin
 
+  # ออก release ให้ install.sh โหลดได้ ทำงานเมื่อ push tag ขึ้นต้นด้วย v
+  # ต้องมี context ชื่อ github-release ที่มี GH_TOKEN (สิทธิ์ Contents: write เฉพาะ repo ที่ออก release)
+  release:
+    docker:
+      - image: rust:1
+    steps:
+      - checkout
+      - run: cargo build --release --locked
+      - run:
+          name: แพ็กและอัปโหลด
+          command: |
+            set -eu
+            repo="$CIRCLE_PROJECT_USERNAME/$CIRCLE_PROJECT_REPONAME"
+            auth="Authorization: Bearer $GH_TOKEN"
+            mkdir -p /tmp/dist
+            find target/release -maxdepth 1 -type f -executable | while read -r f; do
+              name="$(basename "$f")-$(uname -m)-unknown-linux-gnu.tar.gz"
+              tar -czf "/tmp/dist/$name" -C target/release "$(basename "$f")"
+            done
+            test -n "$(ls /tmp/dist)"
+            body="$(printf '{"tag_name":"%s","name":"%s","draft":true}' "$CIRCLE_TAG" "$CIRCLE_TAG")"
+            id="$(curl -fsS -H "$auth" -d "$body" "https://api.github.com/repos/$repo/releases" | grep -m1 '"id":' | tr -dc 0-9)"
+            for f in /tmp/dist/*; do
+              curl -fsS -H "$auth" -H "Content-Type: application/gzip" --data-binary "@$f" "https://uploads.github.com/repos/$repo/releases/$id/assets?name=$(basename "$f")" > /dev/null
+            done
+            # เปิด release หลังอัปโหลดครบ กันคนติดตั้งได้ของครึ่งเดียว
+            curl -fsS -X PATCH -H "$auth" -d '{"draft":false}' "https://api.github.com/repos/$repo/releases/$id" > /dev/null
+
 workflows:
   build:
     jobs:
-      - build
+      - build:
+          filters:
+            tags:
+              only: /^v.*/
+      - release:
+          context: github-release
+          requires:
+            - build
+          filters:
+            tags:
+              only: /^v.*/
+            branches:
+              ignore: /.*/
