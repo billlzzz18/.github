@@ -40,6 +40,10 @@
 | skills, plugins | `skills` |
 | Rust | `rust` |
 
+## เครื่องและบริการ
+
+ก่อนหาเครื่องรันงานใหม่ อ่าน `docs/machines.md` ใน repo ส่วนตัว `billlzzz18/test-github-app` ว่ามีอะไรอยู่แล้ว เพิ่มหรือเลิกใช้เครื่องให้แก้ไฟล์นั้น
+
 ## บิ้วและตรวจ
 
 1. ไม่บิ้ว Rust บนเครื่องของเอไอ push แล้วให้ CircleCI หรือ Buildkite บิ้ว (แม่แบบ: `configs/circleci/rust.yml`)
