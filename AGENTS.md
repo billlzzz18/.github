@@ -49,7 +49,10 @@
 
 ## โปรแกรมของเราติดตั้งเหมือนของคนอื่น
 
-1. repo ที่ได้โปรแกรมออกมา ต้องออก GitHub release และมี `install.sh` กับ `install.ps1` ติดตั้งได้ด้วยคำสั่งเดียว (ต้นแบบ: `scripts/install.sh`, `scripts/Powershell/install.ps1`)
+1. บิ้วได้ตัวโปรแกรม ออกเป็น GitHub release ส่วน `install.sh` กับ `install.ps1` เป็นไฟล์ที่เก็บใน repo ไม่ใช่ผลบิ้ว (ต้นแบบ: `scripts/install.sh`, `scripts/Powershell/install.ps1`)
+   README ของ repo นั้นต้องมีหัวข้อติดตั้ง เป็นคำสั่งบรรทัดเดียวที่คัดลอกได้:
+   `curl -fsSL https://raw.githubusercontent.com/<owner>/<repo>/main/install.sh | sh`
+   `irm https://raw.githubusercontent.com/<owner>/<repo>/main/install.ps1 | iex`
 2. ชื่อไฟล์ใน release: `<ชื่อโปรแกรม>-<target>.tar.gz` (Windows เป็น `.zip`)
 3. เครื่องที่รันโปรแกรมลงจาก release เท่านั้น ไม่ลงคอมไพเลอร์ ไม่ดึงไฟล์จาก CI มาวางเอง
 
