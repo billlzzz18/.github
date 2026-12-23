@@ -28,6 +28,16 @@
 
 งานที่มีหน้าตา อ่าน `~/.agent-rules/docs/brand.md` ก่อนเลือกสีหรือไอคอน
 
+## ทำงานให้ถูกที่
+
+เจ้าของแยก cloud environment ตามงาน ก่อนเริ่มงาน ถ้า environment ไม่ตรงกับ repo ให้บอกเจ้าของให้เปิดเซสชันใหม่ ไม่ทำต่อเงียบ ๆ
+
+| งาน | environment |
+|---|---|
+| `bl1nk-locker` | `bl1nk-locker` |
+| skills, plugins | `skills` |
+| Rust | `rust` |
+
 ## บิ้วและตรวจ
 
 1. ไม่บิ้ว Rust บนเครื่องของเอไอ push แล้วให้ CircleCI หรือ Buildkite บิ้ว (แม่แบบ: `configs/circleci/rust.yml`)
