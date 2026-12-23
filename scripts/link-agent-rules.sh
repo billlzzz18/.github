@@ -20,7 +20,7 @@ link "$HOME/.claude/CLAUDE.md"
 link "${CODEX_HOME:-$HOME/.codex}/AGENTS.md"
 link "$HOME/.gemini/GEMINI.md"
 
-# คำสั่ง /issue /triage /wrap ของ Claude Code (ไม่ทับคำสั่งชื่อเดียวกันที่มีอยู่)
+# คำสั่ง /issue /triage /wrap /slot ของ Claude Code (ไม่ทับคำสั่งชื่อเดียวกันที่มีอยู่)
 mkdir -p "$HOME/.claude/commands"
 for f in "$(dirname "$rules")"/commands/*.md; do
   to="$HOME/.claude/commands/$(basename "$f")"
