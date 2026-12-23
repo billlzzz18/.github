@@ -28,3 +28,7 @@
 ## บังคับด้วยเครื่อง (Claude Code)
 
 คัดลอก `configs/hooks/block-local-cargo.sh` ไป `~/.claude/hooks/` แล้วรวม `configs/hooks/settings.example.json` เข้า `~/.claude/settings.json`
+
+## ให้เอไอทุกเจ้าอ่านไฟล์นี้
+
+โคลน repo นี้ไว้บนเครื่อง แล้วรัน `sh scripts/link-agent-rules.sh` หนึ่งครั้ง ครอบคลุม Claude Code, Codex, Gemini CLI และ Hermes เจ้าใหม่ให้เพิ่มหนึ่งบรรทัดในสคริปต์
