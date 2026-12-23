@@ -7,7 +7,7 @@ configs,circleci/rust.yml,1.0.0,Rust build on CircleCI with release artifacts,"c
 configs,block-local-cargo.sh,1.0.0,Claude Code hook that blocks local cargo builds,"hook,rust,claude",configs/hooks/block-local-cargo.sh,https://raw.githubusercontent.com/billlzzz18/.github/main/configs/hooks/block-local-cargo.sh,2026-12-23
 docs,AGENTS.md,1.0.0,Global rules for AI agents,"agents,rules",AGENTS.md,https://raw.githubusercontent.com/billlzzz18/.github/main/AGENTS.md,2026-12-23
 scripts,link-agent-rules.sh,1.0.0,Point every AI global config at AGENTS.md,"agents,installer,bash",scripts/link-agent-rules.sh,https://raw.githubusercontent.com/billlzzz18/.github/main/scripts/link-agent-rules.sh,2026-12-23
-docs,brand.md,1.0.0,bl1nk brand colors and icon rules,"agents,rules",docs/brand.md,https://raw.githubusercontent.com/billlzzz18/.github/main/docs/brand.md,2026-12-23
+docs,design.md,1.0.0,bl1nk design spec: tokens components and guardrails,"design,brand",docs/design.md,https://raw.githubusercontent.com/billlzzz18/.github/main/docs/design.md,2026-12-23
 commands,issue.md,1.0.0,Procedure: create a Linear issue,"agents,rules",commands/issue.md,https://raw.githubusercontent.com/billlzzz18/.github/main/commands/issue.md,2026-12-23
 commands,triage.md,1.0.0,Procedure: triage Linear issues,"agents,rules",commands/triage.md,https://raw.githubusercontent.com/billlzzz18/.github/main/commands/triage.md,2026-12-23
 commands,wrap.md,1.0.0,Procedure: finish work so another agent can continue,"agents,rules",commands/wrap.md,https://raw.githubusercontent.com/billlzzz18/.github/main/commands/wrap.md,2026-12-23

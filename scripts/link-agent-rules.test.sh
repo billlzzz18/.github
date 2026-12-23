@@ -11,7 +11,7 @@ run() { HOME="$h" CODEX_HOME= HERMES_HOME= sh "$dir/link-agent-rules.sh" >/dev/n
 run
 run
 [ -L "$h/.claude/CLAUDE.md" ] && [ -L "$h/.codex/AGENTS.md" ]
-[ -f "$h/.claude/commands/issue.md" ] && [ -f "$h/.agent-rules/docs/brand.md" ]
+[ -f "$h/.claude/commands/issue.md" ] && [ -f "$h/.agent-rules/docs/design.md" ]
 head -1 "$h/.gemini/GEMINI.md" | grep -qx mine
 [ "$(grep -c AGENTS.md "$h/.gemini/GEMINI.md")" = 1 ]
 [ "$(grep -c AGENTS.md "$h/.hermes/SOUL.md")" = 1 ]
